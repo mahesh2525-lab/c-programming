@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+struct complex
+{
+    int real;
+    int img;
+};
+
+int main()
+{
+    struct complex a, b, c;
+    struct complex *p, *q, *r;
+
+    p = &a;
+    q = &b;
+    r = &c;
+
+    printf("Enter first complex number:\n");
+    scanf("%d%d", &p->real, &p->img);
+
+    printf("Enter second complex number:\n");
+    scanf("%d%d", &q->real, &q->img);
+
+    r->real = p->real + q->real;
+    r->img = p->img + q->img;
+
+    printf("Sum = %d + %di", r->real, r->img);
+
+    return 0;
+}
