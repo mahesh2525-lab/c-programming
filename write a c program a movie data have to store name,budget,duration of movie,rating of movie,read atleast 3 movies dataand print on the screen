@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+struct movie
+{
+    char name[50];
+    float budget;
+    float duration;
+    float rating;
+};
+
+int main()
+{
+    struct movie m[3];
+    int i;
+
+    printf("Enter details of 3 movies:\n");
+
+    for(i = 0; i < 3; i++)
+    {
+        printf("\nEnter movie %d name: ", i + 1);
+        scanf(" %[^\n]", m[i].name);
+
+        printf("Enter budget: ");
+        scanf("%f", &m[i].budget);
+
+        printf("Enter duration (in hours): ");
+        scanf("%f", &m[i].duration);
+
+        printf("Enter rating: ");
+        scanf("%f", &m[i].rating);
+    }
+
+    printf("\n----- Movie Details -----\n");
+
+    for(i = 0; i < 3; i++)
+    {
+        printf("\nMovie %d\n", i + 1);
+        printf("Name: %s\n", m[i].name);
+        printf("Budget: %.2f\n", m[i].budget);
+        printf("Duration: %.2f hours\n", m[i].duration);
+        printf("Rating: %.1f\n", m[i].rating);
+    }
+
+    return 0;
+}
